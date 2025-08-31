@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="dash-top">
+  <h2>This Week ({{ week_start }} → {{ week_end }})</h2>
+  <div class="stats-grid">
+    <div class="stat">
+      <h3>{{ total_kills }}</h3>
+      <p>Total Kills</p>
+    </div>
+    <div class="stat">
+      <h3>{{ total_booyahs }}</h3>
+      <p>Total Booyahs</p>
+    </div>
+    <div class="stat">
+      <h3>{{ scrims_played }}</h3>
+      <p>Scrims Played</p>
+    </div>
+    <div class="stat">
+      <h3>${{ "%.2f"|format(total_prize) }}</h3>
+      <p>Total Prize</p>
+    </div>
+  </div>
+</section>
+
+<section class="recent-archives">
+  <h3>Recent Weekly Archive</h3>
+  {% if archives %}
+    <div class="arch-grid">
+      {% for a in archives %}
+        <div class="arch-card">
+          <strong>{{ a.week_start }}</strong>
+          <ul>
+            <li>Kills: {{ a.total_kills }}</li>
+            <li>Booyahs: {{ a.total_booyahs }}</li>
+            <li>Scrims: {{ a.scrims_played }}</li>
+            <li>Prize: ${{ "%.2f"|format(a.total_prize) }}</li>
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No archived weeks yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

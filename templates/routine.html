@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Weekly Routine</h2>
+<p>Change this routine in <code>app.py</code> → <code>WEEKLY_ROUTINE</code>.</p>
+<div class="routine-grid">
+  {% for day in routine %}
+    <div class="card {% if day.day == today %}active{% endif %}">
+      <h4>{{ day.day }}</h4>
+      <ul>
+        {% for p in day.plan %}
+          <li>{{ p }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

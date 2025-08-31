@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Weekly Archive</h2>
+<p>Simple table of past weeks. Each row is a Monday (week start).</p>
+{% if archives %}
+  <table class="archive-table">
+    <thead><tr><th>Week Start</th><th>Kills</th><th>Booyahs</th><th>Scrims</th><th>Prize</th></tr></thead>
+    <tbody>
+      {% for a in archives %}
+      <tr>
+        <td>{{ a.week_start }}</td>
+        <td>{{ a.total_kills }}</td>
+        <td>{{ a.total_booyahs }}</td>
+        <td>{{ a.scrims_played }}</td>
+        <td>${{ "%.2f"|format(a.total_prize) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No archived data yet. It will be created automatically after each week finishes.</p>
+{% endif %}
+{% endblock %}

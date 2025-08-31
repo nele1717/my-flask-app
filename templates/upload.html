@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upload Daily Update</h2>
+<form class="form" action="" method="post" enctype="multipart/form-data">
+  <label>Player Name
+    <input type="text" name="player" placeholder="e.g., RUSHER-01" required>
+  </label>
+  <label>Mode
+    <select name="mode">
+      <option value="BR">BR</option>
+      <option value="CS">CS</option>
+      <option value="TDM">TDM</option>
+    </select>
+  </label>
+  <label>Date Played
+    <input type="date" name="date_played" value="{{ today }}" required>
+  </label>
+  <div class="row">
+    <label>Kills
+      <input type="number" name="kills" min="0" step="1" value="0">
+    </label>
+    <label>Booyahs
+      <input type="number" name="booyahs" min="0" step="1" value="0">
+    </label>
+  </div>
+  <label>Notes
+    <textarea name="notes" rows="3" placeholder="Anything to highlight..."></textarea>
+  </label>
+  <label>Screenshot (png, jpg, jpeg, gif, webp; max 16 MB)
+    <input type="file" name="screenshot" accept=".png,.jpg,.jpeg,.gif,.webp">
+  </label>
+  <button type="submit">Upload</button>
+</form>
+<p class="hint">Tip: On Sundays, upload a collage or multiple screenshots to summarize your week.</p>
+{% endblock %}

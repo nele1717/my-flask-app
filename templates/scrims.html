@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Scrims & Earnings</h2>
+
+<section class="scrim-stats">
+  <p>Total scrims recorded: <strong>{{ total_scrims }}</strong></p>
+  <p>Total prize across all time: <strong>${{ "%.2f"|format(total_prize) }}</strong></p>
+</section>
+
+<section class="scrim-form">
+  <h3>Add Scrim Result (Admin only)</h3>
+  <form action="" method="post">
+    <label>Date
+      <input type="date" name="date_played" value="{{ "" }}" required>
+    </label>
+    <div class="row">
+      <label>Scrims Played
+        <input type="number" name="scrims_played" min="0" value="0">
+      </label>
+      <label>Wins
+        <input type="number" name="wins" min="0" value="0">
+      </label>
+    </div>
+    <label>Prize Money (use numbers only, e.g., 50.00)
+      <input type="number" step="0.01" name="prize_money" value="0">
+    </label>
+    <label>Admin PIN
+      <input type="password" name="pin" placeholder="Enter admin PIN" required>
+    </label>
+    <button type="submit">Add (Admin)</button>
+  </form>
+  <p class="hint">Only the admin can add scrim entries. PIN required.</p>
+</section>
+
+<section class="scrim-table">
+  <h3>Recorded Scrims</h3>
+  {% if scrims %}
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Scrims</th><th>Wins</th><th>Prize</th></tr>
+      </thead>
+      <tbody>
+        {% for s in scrims %}
+        <tr>
+          <td>{{ s.date_played }}</td>
+          <td>{{ s.scrims_played }}</td>
+          <td>{{ s.wins }}</td>
+          <td>${{ "%.2f"|format(s.prize_money) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No scrim entries yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

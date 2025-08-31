@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Updates Timeline</h2>
+<form class="filters" method="get">
+  <input type="text" name="player" value="{{ filters.player }}" placeholder="Filter by player">
+  <select name="mode">
+    <option value="">All modes</option>
+    <option value="BR" {% if filters.mode == 'BR' %}selected{% endif %}>BR</option>
+    <option value="CS" {% if filters.mode == 'CS' %}selected{% endif %}>CS</option>
+    <option value="TDM" {% if filters.mode == 'TDM' %}selected{% endif %}>TDM</option>
+  </select>
+  <input type="date" name="from" value="{{ filters.from }}" placeholder="From">
+  <input type="date" name="to" value="{{ filters.to }}" placeholder="To">
+  <button type="submit">Apply</button>
+</form>
+
+{% if total == 0 %}
+  <p>No updates yet. Be the first to <a href="{{ url_for('upload') }}">upload</a>!</p>
+{% endif %}
+
+{% for date_key, items in grouped.items() %}
+  <div class="day-group">
+    <h3>{{ date_key }}</h3>
+    <div class="cards">
+      {% for u in items %}
+        <article class="card">
+          <header>
+            <strong>{{ u.player }}</strong>
+            <span class="badge">{{ u.mode }}</span>
+          </header>
+          {% if u.image_filename %}
+            <a href="{{ url_for('uploaded_file', filename=u.image_filename) }}" target="_blank">
+              <img src="{{ url_for('uploaded_file', filename=u.image_filename) }}" alt="screenshot">
+            </a>
+          {% endif %}
+          <ul class="stats">
+            <li>Kills: {{ u.kills }}</li>
+            <li>Booyahs: {{ u.booyahs }}</li>
+          </ul>
+          {% if u.notes %}
+            <p class="notes">{{ u.notes }}</p>
+          {% endif %}
+          <footer><small>Uploaded {{ u.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</small></footer>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}
